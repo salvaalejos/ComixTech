@@ -1,0 +1,6 @@
+target/
+.idea/
+*.iml
+.DS_Store
+antlr4_parse_tree.png
+arbol_sintactico.svg
