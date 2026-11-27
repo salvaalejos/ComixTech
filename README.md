@@ -2,7 +2,7 @@
 
 <br />
 
-<img src="./frontend/public/logo%20horizontal%20comix.png" alt="ComixTech — Software Development" width="460" />
+<img src="./frontend/public/logo%20blanco%20horizontal%20comix.png" alt="ComixTech — Software Development" width="460" />
 
 <br /><br />
 
@@ -39,15 +39,22 @@
 
 ## 📑 Índice
 
-1. [Propósito e Identidad](#-propósito-e-identidad)
-2. [Proyectos de ComixTech](#-proyectos-de-comixtech)
-3. [Lenguaje Comix (`.cmx`)](#-lenguaje-comix-cmx)
-4. [Arquitectura del Sistema](#-arquitectura-del-sistema)
-5. [API del Compilador (`/api/comix`)](#-api-del-compilador-apicomix)
-6. [Estructura del Repositorio](#-estructura-del-repositorio)
-7. [Ejecución Local](#-ejecución-local)
-8. [Despliegue (Vercel + Backend)](#-despliegue-vercel--backend)
-9. [Equipo](#-equipo)
+- [📑 Índice](#-índice)
+- [🎯 Propósito e Identidad](#-propósito-e-identidad)
+  - [¿Por qué *ComixTech*?](#por-qué-comixtech)
+- [🚀 Proyectos de ComixTech](#-proyectos-de-comixtech)
+- [🧬 Lenguaje Comix (`.cmx`)](#-lenguaje-comix-cmx)
+- [🏗️ Arquitectura del Sistema](#️-arquitectura-del-sistema)
+  - [Aspectos clave de la web oficial](#aspectos-clave-de-la-web-oficial)
+- [🔌 API del Compilador (`/api/comix`)](#-api-del-compilador-apicomix)
+- [📂 Estructura del Repositorio](#-estructura-del-repositorio)
+- [💻 Ejecución Local](#-ejecución-local)
+  - [1. Frontend (Vite en `:5173`)](#1-frontend-vite-en-5173)
+  - [2. Backend (Spring Boot en `:8080`)](#2-backend-spring-boot-en-8080)
+- [☁️ Despliegue (Vercel + Backend)](#️-despliegue-vercel--backend)
+  - [Frontend en Vercel (listo para demo inmediata)](#frontend-en-vercel-listo-para-demo-inmediata)
+  - [Conectar el Backend en Producción (cuando se despliegue en Render / Railway)](#conectar-el-backend-en-producción-cuando-se-despliegue-en-render--railway)
+- [👥 Equipo](#-equipo)
 
 ---
 
