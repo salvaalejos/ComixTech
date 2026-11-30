@@ -118,9 +118,9 @@ export const TEAM_MEMBERS = [
     initials: 'SA',
     role: 'Desarrollo de Software & IA',
     socials: {
-      github: '#',
-      linkedin: '#',
-      instagram: '#',
+      github: 'https://github.com/salvaalejos',
+      linkedin: 'https://www.linkedin.com/in/salvaalejos/',
+      instagram: 'https://www.instagram.com/saalvaalejos/',
     },
   },
   {
@@ -129,9 +129,9 @@ export const TEAM_MEMBERS = [
     initials: 'MM',
     role: 'Desarrollo de Software & IA',
     socials: {
-      github: '#',
+      github: 'https://github.com/msdiaz2109',
       linkedin: '#',
-      instagram: '#',
+      instagram: 'https://www.instagram.com/mariana_smdz/',
     },
   },
 ];
