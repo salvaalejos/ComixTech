@@ -130,7 +130,7 @@ export const TEAM_MEMBERS = [
     role: 'Desarrollo de Software & IA',
     socials: {
       github: 'https://github.com/msdiaz2109',
-      linkedin: '#',
+      linkedin: 'https://www.linkedin.com/in/mariana-sof%C3%ADa-meneses-d%C3%ADaz-2790863b5/',
       instagram: 'https://www.instagram.com/mariana_smdz/',
     },
   },
