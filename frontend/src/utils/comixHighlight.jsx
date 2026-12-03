@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Copy, Check } from 'lucide-react';
+import { Copy, Check, Terminal } from 'lucide-react';
 
 const KEYWORDS = new Set([
   'arquitectura',
@@ -129,7 +129,7 @@ function highlightFragment(fragment, keyPrefix) {
  * - Agrupación de expresiones: 🐒 ... 🐵
  */
 export function highlightComixDocument(code) {
-  const lines = code.split('\n');
+  const lines = String(code ?? '').replace(/\r\n?/g, '\n').split('\n');
   let inBlockComment = false;
 
   return lines.map((line, lineIdx) => {
@@ -216,7 +216,14 @@ export function highlightComixDocument(code) {
  * Bloque de código técnico Comix (.cmx) sobre #0B1221 plano y afilado.
  * Sin puntitos de ventana Mac, sin bordes redondeados y sin sombras.
  */
-export function ComixCodeBlock({ code, filename, spec = 'Comix.g4', copyable = true }) {
+export function ComixCodeBlock({
+  code,
+  filename,
+  spec = 'Comix.g4',
+  copyable = true,
+  onTryInPlayground,
+  tryLabel = 'Probar en editor',
+}) {
   const [copied, setCopied] = useState(false);
   const renderedLines = highlightComixDocument(code);
 
@@ -231,33 +238,45 @@ export function ComixCodeBlock({ code, filename, spec = 'Comix.g4', copyable = t
   };
 
   return (
-    <div className="editor-surface border border-ink bg-editor text-slate-100">
-      <div className="flex items-center justify-between border-b border-slate-800 px-4 py-2.5 font-mono text-xs">
+    <div className="editor-surface border bg-editor text-slate-100">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 px-4 py-2.5 font-mono text-xs">
         <div className="flex min-w-0 items-center gap-3">
           <span className="truncate font-semibold text-slate-200">{filename}</span>
           <span className="border-l border-slate-700 pl-3 text-[11px] uppercase tracking-wider text-slate-400">
             {spec}
           </span>
         </div>
-        {copyable && (
-          <button
-            type="button"
-            onClick={handleCopy}
-            className="inline-flex items-center gap-1.5 border border-slate-700 px-2.5 py-1 text-[11px] font-medium uppercase tracking-wider text-slate-300 transition-colors hover:border-amber hover:text-amber"
-          >
-            {copied ? (
-              <>
-                <Check className="h-3 w-3 text-emerald-400" aria-hidden="true" />
-                Copiado
-              </>
-            ) : (
-              <>
-                <Copy className="h-3 w-3" aria-hidden="true" />
-                Copiar
-              </>
-            )}
-          </button>
-        )}
+        <div className="flex items-center gap-2">
+          {onTryInPlayground && (
+            <button
+              type="button"
+              onClick={onTryInPlayground}
+              className="inline-flex items-center gap-1.5 border border-amber/70 bg-amber/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-amber transition-colors hover:bg-amber hover:text-[#0F1A30]"
+            >
+              <Terminal className="h-3 w-3" aria-hidden="true" />
+              {tryLabel}
+            </button>
+          )}
+          {copyable && (
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="inline-flex items-center gap-1.5 border border-slate-700 px-2.5 py-1 text-[11px] font-medium uppercase tracking-wider text-slate-300 transition-colors hover:border-amber hover:text-amber"
+            >
+              {copied ? (
+                <>
+                  <Check className="h-3 w-3 text-emerald-400" aria-hidden="true" />
+                  Copiado
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3 w-3" aria-hidden="true" />
+                  Copiar
+                </>
+              )}
+            </button>
+          )}
+        </div>
       </div>
       <pre className="comix-editor-scroll overflow-x-auto p-4 font-mono text-xs leading-6 sm:text-[13px]">
         <code>

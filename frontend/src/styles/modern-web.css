@@ -1,19 +1,214 @@
 /* ==========================================================================
    COMIXTECH — Modern Web Platform Layer (modern-web-guidance compliant)
-   Sistema visual: Tinta sobre Papel Técnico + Swiss Grid con aire generoso
+   Sistema visual: Tinta sobre Papel Técnico (Claro) + Blueprint Night (Oscuro)
    ========================================================================== */
 
 :root {
-  --comix-paper: #F6F5F0;
-  --comix-stone: #ECEAE2;
-  --comix-ink: #0F1A30;
-  --comix-ink-muted: rgba(15, 26, 48, 0.68);
-  --comix-grid: rgba(15, 26, 48, 0.15);
-  --comix-crimson: #E61E2A;
-  --comix-amber: #F5A623;
-  --comix-editor: #0B1221;
-  accent-color: var(--comix-ink);
+  /* Tokens base claros */
+  --comix-paper-light: #F6F5F0;
+  --comix-stone-light: #ECEAE2;
+  --comix-ink-light: #0F1A30;
+  --comix-ink-muted-light: rgba(15, 26, 48, 0.68);
+  --comix-grid-light: rgba(15, 26, 48, 0.15);
+  --comix-control-border-light: rgba(15, 26, 48, 0.28);
+  --comix-crimson-light: #E61E2A;
+  --comix-amber-light: #F5A623;
+  --comix-editor-light: #0B1221;
+  --comix-editor-border-light: #0F1A30;
+  --comix-invalid-bg-light: #FAF0EF;
+  --comix-backdrop-light: rgba(15, 26, 48, 0.42);
+  --comix-scrollbar-track-light: #ECEAE2;
+  --comix-scrollbar-thumb-light: #64748B;
+  --comix-success-light: #047857;
+
+  /* Tokens base oscuros (Blueprint Night — contraste WCAG AA verificado) */
+  --comix-paper-dark: #0C1322;
+  --comix-stone-dark: #141E33;
+  --comix-ink-dark: #F1F0EA;
+  --comix-ink-muted-dark: rgba(241, 240, 234, 0.72);
+  --comix-grid-dark: rgba(241, 240, 234, 0.16);
+  --comix-control-border-dark: rgba(241, 240, 234, 0.28);
+  --comix-crimson-dark: #FF4D58;
+  --comix-amber-dark: #F5A623;
+  --comix-editor-dark: #070C17;
+  --comix-editor-border-dark: rgba(241, 240, 234, 0.22);
+  --comix-invalid-bg-dark: rgba(255, 77, 88, 0.14);
+  --comix-backdrop-dark: rgba(4, 8, 16, 0.76);
+  --comix-scrollbar-track-dark: #141E33;
+  --comix-scrollbar-thumb-dark: #64748B;
+  --comix-success-dark: #34D399;
+
+  /* Canales RGB para utilidades de opacidad en Tailwind (bg-stone/50, text-ink/75, etc.) */
+  --comix-paper-rgb: 246 245 240;
+  --comix-stone-rgb: 236 234 226;
+  --comix-ink-rgb: 15 26 48;
+  --comix-crimson-rgb: 230 30 42;
+  --comix-amber-rgb: 245 166 35;
+  --comix-editor-rgb: 11 18 33;
+
+  /* Fallback directo sin light-dark() */
+  --comix-paper: var(--comix-paper-light);
+  --comix-stone: var(--comix-stone-light);
+  --comix-ink: var(--comix-ink-light);
+  --comix-ink-muted: var(--comix-ink-muted-light);
+  --comix-grid: var(--comix-grid-light);
+  --comix-control-border: var(--comix-control-border-light);
+  --comix-crimson: var(--comix-crimson-light);
+  --comix-amber: var(--comix-amber-light);
+  --comix-editor: var(--comix-editor-light);
+  --comix-editor-border: var(--comix-editor-border-light);
+  --comix-invalid-bg: var(--comix-invalid-bg-light);
+  --comix-backdrop: var(--comix-backdrop-light);
+  --comix-scrollbar-track: var(--comix-scrollbar-track-light);
+  --comix-scrollbar-thumb: var(--comix-scrollbar-thumb-light);
+  --comix-success: var(--comix-success-light);
+
+  /* Estado desacoplado del esquema efectivo (selector-atrule-combinations) */
+  --color-scheme: light;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-scheme: dark;
+    --comix-paper-rgb: 12 19 34;
+    --comix-stone-rgb: 20 30 51;
+    --comix-ink-rgb: 241 240 234;
+    --comix-crimson-rgb: 255 77 88;
+    --comix-amber-rgb: 245 166 35;
+    --comix-editor-rgb: 7 12 23;
+
+    --comix-paper: var(--comix-paper-dark);
+    --comix-stone: var(--comix-stone-dark);
+    --comix-ink: var(--comix-ink-dark);
+    --comix-ink-muted: var(--comix-ink-muted-dark);
+    --comix-grid: var(--comix-grid-dark);
+    --comix-control-border: var(--comix-control-border-dark);
+    --comix-crimson: var(--comix-crimson-dark);
+    --comix-amber: var(--comix-amber-dark);
+    --comix-editor: var(--comix-editor-dark);
+    --comix-editor-border: var(--comix-editor-border-dark);
+    --comix-invalid-bg: var(--comix-invalid-bg-dark);
+    --comix-backdrop: var(--comix-backdrop-dark);
+    --comix-scrollbar-track: var(--comix-scrollbar-track-dark);
+    --comix-scrollbar-thumb: var(--comix-scrollbar-thumb-dark);
+    --comix-success: var(--comix-success-dark);
+  }
+}
+
+/* Reflejo obligatorio de <meta name="color-scheme"> en CSS (guía dark-mode-toggle) */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+  --color-scheme: dark;
+  --comix-paper-rgb: 12 19 34;
+  --comix-stone-rgb: 20 30 51;
+  --comix-ink-rgb: 241 240 234;
+  --comix-crimson-rgb: 255 77 88;
+  --comix-amber-rgb: 245 166 35;
+  --comix-editor-rgb: 7 12 23;
+
+  --comix-paper: var(--comix-paper-dark);
+  --comix-stone: var(--comix-stone-dark);
+  --comix-ink: var(--comix-ink-dark);
+  --comix-ink-muted: var(--comix-ink-muted-dark);
+  --comix-grid: var(--comix-grid-dark);
+  --comix-control-border: var(--comix-control-border-dark);
+  --comix-crimson: var(--comix-crimson-dark);
+  --comix-amber: var(--comix-amber-dark);
+  --comix-editor: var(--comix-editor-dark);
+  --comix-editor-border: var(--comix-editor-border-dark);
+  --comix-invalid-bg: var(--comix-invalid-bg-dark);
+  --comix-backdrop: var(--comix-backdrop-dark);
+  --comix-scrollbar-track: var(--comix-scrollbar-track-dark);
+  --comix-scrollbar-thumb: var(--comix-scrollbar-thumb-dark);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
   color-scheme: light;
+  --color-scheme: light;
+  --comix-paper-rgb: 246 245 240;
+  --comix-stone-rgb: 236 234 226;
+  --comix-ink-rgb: 15 26 48;
+  --comix-crimson-rgb: 230 30 42;
+  --comix-amber-rgb: 245 166 35;
+  --comix-editor-rgb: 11 18 33;
+
+  --comix-paper: var(--comix-paper-light);
+  --comix-stone: var(--comix-stone-light);
+  --comix-ink: var(--comix-ink-light);
+  --comix-ink-muted: var(--comix-ink-muted-light);
+  --comix-grid: var(--comix-grid-light);
+  --comix-control-border: var(--comix-control-border-light);
+  --comix-crimson: var(--comix-crimson-light);
+  --comix-amber: var(--comix-amber-light);
+  --comix-editor: var(--comix-editor-light);
+  --comix-editor-border: var(--comix-editor-border-light);
+  --comix-invalid-bg: var(--comix-invalid-bg-light);
+  --comix-backdrop: var(--comix-backdrop-light);
+  --comix-scrollbar-track: var(--comix-scrollbar-track-light);
+  --comix-scrollbar-thumb: var(--comix-scrollbar-thumb-light);
+  --comix-success: var(--comix-success-light);
+}
+
+/* Mejora progresiva con light-dark() para colores dinámicos y controles nativos */
+@supports (color: light-dark(white, black)) {
+  :root {
+    --comix-paper: light-dark(var(--comix-paper-light), var(--comix-paper-dark));
+    --comix-stone: light-dark(var(--comix-stone-light), var(--comix-stone-dark));
+    --comix-ink: light-dark(var(--comix-ink-light), var(--comix-ink-dark));
+    --comix-ink-muted: light-dark(var(--comix-ink-muted-light), var(--comix-ink-muted-dark));
+    --comix-grid: light-dark(var(--comix-grid-light), var(--comix-grid-dark));
+    --comix-control-border: light-dark(var(--comix-control-border-light), var(--comix-control-border-dark));
+    --comix-crimson: light-dark(var(--comix-crimson-light), var(--comix-crimson-dark));
+    --comix-amber: light-dark(var(--comix-amber-light), var(--comix-amber-dark));
+    --comix-editor: light-dark(var(--comix-editor-light), var(--comix-editor-dark));
+    --comix-editor-border: light-dark(var(--comix-editor-border-light), var(--comix-editor-border-dark));
+    --comix-invalid-bg: light-dark(var(--comix-invalid-bg-light), var(--comix-invalid-bg-dark));
+    --comix-backdrop: light-dark(var(--comix-backdrop-light), var(--comix-backdrop-dark));
+    --comix-scrollbar-track: light-dark(var(--comix-scrollbar-track-light), var(--comix-scrollbar-track-dark));
+    --comix-scrollbar-thumb: light-dark(var(--comix-scrollbar-thumb-light), var(--comix-scrollbar-thumb-dark));
+    --comix-success: light-dark(var(--comix-success-light), var(--comix-success-dark));
+  }
+}
+
+.text-comix-success {
+  color: var(--comix-success);
+}
+
+:root {
+  accent-color: var(--comix-ink);
+  scrollbar-color: var(--comix-scrollbar-thumb) var(--comix-scrollbar-track);
+}
+
+/* Utilidades críticas de visibilidad claro/oscuro (logos e iconos del toggle).
+   Solo ocultamos la rama inactiva para preservar intacto el display (block, inline-flex, etc.) */
+:root:has(> head > meta[name="color-scheme"][content="light"]) .if-dark {
+  display: none !important;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"])) .if-dark {
+    display: none !important;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .if-light {
+  display: none !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .if-light {
+    display: none !important;
+  }
+}
+
+/* Superficie de código siempre en esquema oscuro (component-specific-light-dark-theme) */
+.editor-surface {
+  color-scheme: only dark;
+  background-color: var(--comix-editor);
+  color: #F1F5F9;
+  accent-color: var(--comix-amber);
+  border-color: var(--comix-editor-border);
 }
 
 html {
@@ -124,7 +319,7 @@ h1[tabindex="-1"]:focus:not(:focus-visible) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 .header-inner > * {
@@ -135,7 +330,7 @@ h1[tabindex="-1"]:focus:not(:focus-visible) {
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.625rem;
 }
 
 .menu-button {
@@ -161,7 +356,7 @@ h1[tabindex="-1"]:focus:not(:focus-visible) {
 }
 
 .site-menu::backdrop {
-  background-color: rgba(15, 26, 48, 0.22);
+  background-color: var(--comix-backdrop);
 }
 
 @supports not selector(:popover-open) {
@@ -588,7 +783,7 @@ progress.comix-progress::-moz-progress-bar {
   min-block-size: 48px;
   width: 100%;
   box-sizing: border-box;
-  border: 1px solid rgba(15, 26, 48, 0.25);
+  border: 1px solid var(--comix-control-border);
   background-color: var(--comix-paper);
   color: var(--comix-ink);
   padding: 0.85rem 1rem;
@@ -618,7 +813,7 @@ textarea.comix-control {
 
 :is(.comix-control:user-invalid, .comix-control.user-invalid-fallback) {
   border-color: var(--comix-crimson);
-  background-color: #FAF0EF;
+  background-color: var(--comix-invalid-bg);
 }
 
 :is(.comix-control:user-invalid, .comix-control.user-invalid-fallback) + .comix-field-error {
@@ -630,7 +825,34 @@ textarea.comix-control {
 }
 
 /* ==========================================================================
-   8. RENDIMIENTO BELOW-THE-FOLD & REVEAL SUTIL
+   8. MODAL NATIVO <dialog> PARA VIDEO EXPLICATIVO
+   Guías: dialog, light-dismiss-a-dialog, prevent-page-scroll-under-modal-dialog
+   ========================================================================== */
+dialog.comix-dialog {
+  padding: 0;
+  border: 1px solid var(--comix-ink);
+  background-color: var(--comix-paper);
+  color: var(--comix-ink);
+  max-inline-size: min(94dvw, 52rem);
+  inline-size: 100%;
+  max-block-size: 92dvh;
+  margin: auto;
+  overflow: auto;
+}
+
+dialog.comix-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.comix-dialog::backdrop {
+  background-color: var(--comix-backdrop);
+  backdrop-filter: blur(3px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* ==========================================================================
+   9. RENDIMIENTO BELOW-THE-FOLD & REVEAL SUTIL
    ========================================================================== */
 .section-deferred {
   content-visibility: auto;
@@ -663,5 +885,35 @@ textarea.comix-control {
   .comix-tablist::before,
   .comix-tab[aria-selected="true"]::after {
     border-color: Highlight;
+  }
+
+  .comix-toolbar-sep {
+    border-color: ButtonText;
+  }
+}
+
+/* ==========================================================================
+   10. EDITOR PLAYGROUND: TOOLBAR, RESALTADO DE ERRORES Y DRAG & DROP .CMX
+   ========================================================================== */
+.comix-toolbar-sep {
+  inline-size: 0;
+  block-size: 1.5rem;
+  border-inline-start: 1px solid rgba(148, 163, 184, 0.3);
+  margin-inline: 0.15rem;
+}
+
+.comix-error-line {
+  background-color: rgba(230, 30, 42, 0.18);
+  box-shadow: inset 2px 0 0 #E61E2A;
+}
+
+.comix-dropzone-active {
+  background-color: rgba(7, 12, 23, 0.9);
+  border: 2px dashed var(--comix-amber);
+}
+
+@media (pointer: coarse) {
+  [role="toolbar"] button {
+    min-block-size: 44px;
   }
 }

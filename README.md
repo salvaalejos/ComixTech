@@ -140,8 +140,9 @@ flowchart LR
 
 ### Aspectos clave de la web oficial
 - **Multipágina fluida:** `/` (Inicio), `/comix` (Playground, Tutorial Interactivo de 6 misiones con progreso en `localStorage`, Documentación y Origen), `/proyectos` y `/contacto`.
+- **Editor `.cmx` completo:** importación y exportación de archivos `.cmx` en UTF-8 (botón y Drag & Drop con normalización CRLF), selector curado de ejemplos (oficiales, misiones 01–06 y casos de error), integración directa desde Inicio, Tutorial y Documentación, botón de validación rápida (`POST /api/comix/validate`), atajo `Ctrl+Enter`, resaltado de líneas con error y salto clicable desde consola.
 - **Sistema visual *Tinta sobre Papel Técnico + Swiss Grid*:** `#F6F5F0` / `#ECEAE2` / `#0F1A30` / `#0B1221` con acentos quirúrgicos `#E61E2A` y `#F5A623`, retícula `1px` y tipografía `Space Grotesk` + `Inter` + `JetBrains Mono`.
-- **Estándares web modernos:** Navbar fijo con `ResizeObserver` + `popover="auto"`, barra de progreso ligada a `animation-timeline: scroll()`, pestañas con `focusgroup` + `hidden="until-found"` + subrayado con CSS Anchor Positioning, `CSS Subgrid`, `@container` queries, tabla comparativa apilable `<600px`, `<progress>` nativo y formulario con validación post-interacción (`:user-invalid` + sincronización ARIA).
+- **Estándares web modernos:** Navbar fijo con `ResizeObserver` + `popover="auto"`, barra de progreso ligada a `animation-timeline: scroll()`, pestañas con `focusgroup` + `hidden="until-found"` + subrayado con CSS Anchor Positioning, barra de herramientas semántica (`role="toolbar"`), `CSS Subgrid`, `@container` queries, tabla comparativa apilable `<600px`, `<progress>` nativo y formulario con validación post-interacción (`:user-invalid` + sincronización ARIA).
 
 ---
 
@@ -230,20 +231,28 @@ ComixTech/
 
 Requisitos: **Node.js 20+**, **Java 17+** y **Maven 3** (o IntelliJ IDEA).
 
+### Arranque rápido en Windows (Backend + Frontend)
+```powershell
+.\scripts\start-local.ps1
+```
+
 ### 1. Frontend (Vite en `:5173`)
 ```bash
 cd frontend
 npm install
+npm test            # Ejecuta pruebas unitarias (validador, ejemplos y archivos .cmx)
 npm run dev
 ```
 
 ### 2. Backend (Spring Boot en `:8080`)
 ```bash
 cd backend
-mvn test            # Ejecuta la suite JUnit 5 + MockMvc (6 pruebas)
+mvn test            # Ejecuta la suite JUnit 5 + MockMvc (16 pruebas)
 mvn spring-boot:run # Inicia la API del compilador en http://localhost:8080
 ```
 *(Si usas IntelliJ IDEA, abre `backend/pom.xml` como proyecto Maven y ejecuta `ComixApiApplication`.)*
+
+> 🎬 Para la presentación del proyecto consulta la guía completa en [`documentation/GUIA_DEMO_FINAL.md`](./documentation/GUIA_DEMO_FINAL.md).
 
 ---
 

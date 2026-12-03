@@ -118,6 +118,13 @@ public class ComixCustomVisitor extends ComixBaseVisitor<Object> {
         int linea = ctx.getStart().getLine();
         String id = ctx.ID().getText();
 
+        if (!memoria.containsKey(id)) {
+            emitWarning(String.format(
+                    "Advertencia en línea %d: Variable '%s' ajustada sin declaración previa 'sinapsis'.",
+                    linea, id
+            ));
+        }
+
         Object valor = visit(ctx.expresion());
         memoria.put(id, valor);
 
@@ -309,6 +316,7 @@ public class ComixCustomVisitor extends ComixBaseVisitor<Object> {
 
     @Override
     public Object visitExprMultiplicativa(ComixParser.ExprMultiplicativaContext ctx) {
+        int linea = ctx.getStart().getLine();
         Object result = visit(ctx.exprMatricial(0));
         for (int i = 1; i < ctx.exprMatricial().size(); i++) {
             String operador = ctx.getChild(i * 2 - 1).getText();
@@ -317,9 +325,9 @@ public class ComixCustomVisitor extends ComixBaseVisitor<Object> {
             if (operador.equals("*")) {
                 result = multiplicar(result, sig);
             } else if (operador.equals("/")) {
-                result = dividir(result, sig);
+                result = dividir(result, sig, linea);
             } else if (operador.equals("%")) {
-                result = modulo(result, sig);
+                result = modulo(result, sig, linea);
             }
         }
         return result;
@@ -385,11 +393,15 @@ public class ComixCustomVisitor extends ComixBaseVisitor<Object> {
             return visit(ctx.tensorLiteral());
         } else if (ctx.ID() != null) {
             String id = ctx.ID().getText();
+            int linea = ctx.getStart().getLine();
 
             if (memoria.containsKey(id)) {
                 return memoria.get(id);
             } else {
-                emitWarning(String.format("Advertencia: Variable '%s' no encontrada en memoria. Usando valor 0.", id));
+                emitWarning(String.format(
+                        "Advertencia en línea %d: Variable '%s' no encontrada en memoria. Usando valor 0.",
+                        linea, id
+                ));
                 return 0;
             }
         }
@@ -454,10 +466,13 @@ public class ComixCustomVisitor extends ComixBaseVisitor<Object> {
         return aNumero(a) * aNumero(b);
     }
 
-    private Object dividir(Object a, Object b) {
+    private Object dividir(Object a, Object b, int linea) {
         double divisor = aNumero(b);
         if (divisor == 0.0) {
-            emitWarning("Error en ejecución: División entre cero (/ detectado). Se retorna 0.");
+            emitWarning(String.format(
+                    "Error en ejecución (línea %d): División entre cero (/ detectado). Se retorna 0.",
+                    linea
+            ));
             return (a instanceof Integer && b instanceof Integer) ? 0 : 0.0;
         }
         if (a instanceof Integer && b instanceof Integer && ((Integer) a) % ((Integer) b) == 0) {
@@ -466,9 +481,15 @@ public class ComixCustomVisitor extends ComixBaseVisitor<Object> {
         return aNumero(a) / divisor;
     }
 
-    private Object modulo(Object a, Object b) {
+    private Object modulo(Object a, Object b, int linea) {
         int div = (int) aNumero(b);
-        if (div == 0) return 0;
+        if (div == 0) {
+            emitWarning(String.format(
+                    "Error en ejecución (línea %d): Módulo entre cero (%% detectado). Se retorna 0.",
+                    linea
+            ));
+            return 0;
+        }
         return ((int) aNumero(a)) % div;
     }
 

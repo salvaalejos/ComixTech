@@ -4,15 +4,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        paper: '#F6F5F0',      // Fondo base (papel técnico cálido)
-        stone: '#ECEAE2',      // Superficie secundaria plana
-        ink: '#0F1A30',        // Tinta principal, bordes fuertes, botones primarios
-        crimson: '#E61E2A',    // Acento quirúrgico: estado, errores, acentos mínimos
-        amber: '#F5A623',      // Acento quirúrgico: botón Ejecutar y sintaxis .cmx
-        editor: '#0B1221',     // Fondo oscuro plano y afilado para código
+        paper: 'rgb(var(--comix-paper-rgb) / <alpha-value>)',      // Fondo base adaptativo
+        stone: 'rgb(var(--comix-stone-rgb) / <alpha-value>)',      // Superficie secundaria plana
+        ink: 'rgb(var(--comix-ink-rgb) / <alpha-value>)',          // Tinta principal, bordes fuertes
+        crimson: 'rgb(var(--comix-crimson-rgb) / <alpha-value>)',  // Acento quirúrgico: estado, errores
+        amber: 'rgb(var(--comix-amber-rgb) / <alpha-value>)',      // Acento quirúrgico: Ejecutar y sintaxis .cmx
+        editor: 'rgb(var(--comix-editor-rgb) / <alpha-value>)',    // Fondo oscuro plano para código
       },
       borderColor: {
-        grid: 'rgba(15, 26, 48, 0.15)',
+        grid: 'var(--comix-grid)',
       },
       fontFamily: {
         display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],

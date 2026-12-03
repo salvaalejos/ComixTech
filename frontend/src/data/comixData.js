@@ -241,11 +241,11 @@ entrenar converger 🐒epoca_actual <= max_epocas && 🐒error_perdida > umbral_
   ajustar error_perdida <- error_perdida - 🐒error_perdida * tasa_alfa ^ 2🐵
   ajustar epoca_actual <- epoca_actual + 1
 ;`,
-  comentarios: `🍌 Comentario de una sola línea (texto en la misma línea tras 🍌)
+  comentarios: `🍌 Comentario de una sola línea (texto en la misma línea tras el emoji banana)
 
 🍌
 Comentario de bloque multilínea:
-abre con 🍌 seguido de salto de línea y cierra con otra 🍌.
+abre con banana + salto de línea y cierra con otra banana al final.
 Agrupación de expresiones: 🐒 a + b 🐵 * c
 🍌`,
 };
@@ -738,5 +738,184 @@ arquitectura RetoCacomixtle :
         test: (code) => /\brecalibrar\s+[^:\n]+:/.test(code),
       },
     ],
+  },
+];
+
+export const COMIX_DOCS_RUNNABLE_SNIPPETS = {
+  evaluar: `🍌 Ejemplo ejecutable: Condicional obligatorio de 3 caminos (decisionEvaluar)
+arquitectura DecisionEvaluar :
+  sinapsis peso confianza_modelo <- 0.78
+  sinapsis peso tasa_alfa <- 0.05
+  sinapsis peso error_perdida <- 0.22
+  sinapsis pulso red_convergente <- inactivo
+
+  evaluar confianza_modelo >= 0.85
+  activar :
+    ajustar red_convergente <- activo
+    proyectar "Modelo ACTIVADO:", confianza_modelo, red_convergente
+  ;
+  recalibrar confianza_modelo >= 0.65 :
+    ajustar tasa_alfa <- tasa_alfa * 0.50
+    proyectar "Modelo en RECALIBRACION:", tasa_alfa
+  ;
+  descartar :
+    ajustar red_convergente <- inactivo
+    proyectar "Modelo DESCARTADO:", error_perdida
+  ;
+;`,
+  entrenar: `🍌 Ejemplo ejecutable: Ciclo entrenar converger (cicloEntrenar)
+arquitectura CicloEntrenar :
+  sinapsis indice epoca_actual <- 1
+  sinapsis indice max_epocas <- 15
+  sinapsis peso tasa_alfa <- 0.12
+  sinapsis peso error_perdida <- 0.80
+  sinapsis peso umbral_convergencia <- 0.20
+
+  entrenar converger 🐒epoca_actual <= max_epocas && 🐒error_perdida > umbral_convergencia🐵🐵 :
+    ajustar error_perdida <- error_perdida - 🐒error_perdida * tasa_alfa🐵
+    ajustar epoca_actual <- epoca_actual + 1
+  ;
+
+  proyectar "Épocas completadas:", epoca_actual, "Error final:", error_perdida
+;`,
+  comentarios: `🍌 Comentario de una sola línea (texto en la misma línea tras el emoji banana)
+
+🍌
+Comentario de bloque multilínea:
+abre con banana + salto de línea y cierra con otra banana al final.
+Agrupación de expresiones: 🐒 a + b 🐵 * c
+🍌
+arquitectura DemoComentariosYGrupos :
+  sinapsis indice a <- 4
+  sinapsis indice b <- 6
+  sinapsis indice c <- 3
+  sinapsis indice resultado <- 🐒a + b🐵 * c
+  proyectar "Resultado agrupado (4 + 6) * 3 =", resultado
+;`,
+};
+
+export const PLAYGROUND_EXAMPLES = [
+  {
+    id: 'clasificador-cacomixtle',
+    group: 'Oficiales',
+    label: 'Clasificador Cacomixtle (Completo)',
+    filename: 'clasificador_cacomixtle.cmx',
+    code: PLAYGROUND_DEFAULT_CODE,
+  },
+  {
+    id: 'valido-visitor-completo',
+    group: 'Oficiales',
+    label: 'Visitor Completo (Precedencia + Flujo)',
+    filename: 'valido1_visitor_completo.cmx',
+    code: `🍌 Caso válido 1: Precedencia, variables, evaluar de 3 caminos y ciclo
+arquitectura PruebaVisitorCompleta :
+  sinapsis corpus nombre_prueba <- "Validacion Completa del Visitor"
+  sinapsis indice contador <- 1
+  sinapsis indice limite <- 3
+  sinapsis peso tasa_aprendizaje <- 0.05
+  sinapsis peso factor_escala <- 2.5
+  sinapsis pulso sistema_listo <- activo
+
+  proyectar "=== INICIANDO:", nombre_prueba, "==="
+  sinapsis indice resultado_aritmetico <- 10 + 5 * 2 - 8 / 4
+  proyectar "Resultado de precedencia (10 + 5 * 2 - 8 / 4):", resultado_aritmetico
+
+  sinapsis peso calculo_flotante <- tasa_aprendizaje * factor_escala + 1.0
+  proyectar "Calculo flotante:", calculo_flotante
+
+  evaluar resultado_aritmetico == 18
+  activar :
+    proyectar "RAMA IF (activar): El resultado es exactamente 18"
+  ;
+  recalibrar resultado_aritmetico > 10 :
+    proyectar "RAMA ELSE IF (recalibrar): Mayor a 10"
+  ;
+  descartar :
+    proyectar "RAMA ELSE (descartar): Otro caso"
+  ;
+
+  entrenar converger contador <= limite :
+    proyectar "Iteracion:", contador
+    ajustar contador <- contador + 1
+  ;
+;`,
+  },
+  {
+    id: 'valido-expresiones-tarea',
+    group: 'Oficiales',
+    label: '9 Expresiones Aritméticas y Lógicas',
+    filename: 'valido2_expresiones_tarea.cmx',
+    code: `🍌 Caso válido 2: Evaluación de las 9 expresiones aritméticas y lógicas
+arquitectura ExpresionesTareaVisitor :
+  sinapsis indice a <- 2
+  sinapsis indice b <- 3
+  sinapsis indice valor <- 5
+  sinapsis indice y <- 4
+
+  sinapsis indice exp1 <- a + b * 🐒3 + 1🐵 - 6
+  sinapsis indice exp2 <- 🐒3 + 4🐵 * 🐒2 - 1🐵
+  sinapsis indice exp3 <- 10 + valor * 4
+  sinapsis peso exp4 <- 5 + 3 * 4 + 2 / 3
+  sinapsis indice exp5 <- 10 + y
+  sinapsis pulso exp6 <- 10 > 4
+  sinapsis pulso exp7 <- 5 + 2 > 3 * 4
+  sinapsis indice exp8 <- 🐒20 - valor🐵 / 5 + 3
+  sinapsis indice exp9 <- 5 + 3 * 2
+
+  proyectar "1:", exp1, "| 2:", exp2, "| 3:", exp3
+  proyectar "4:", exp4, "| 5:", exp5, "| 6:", exp6
+  proyectar "7:", exp7, "| 8:", exp8, "| 9:", exp9
+;`,
+  },
+  ...TUTORIAL_LESSONS.map((lesson) => ({
+    id: `tutorial-${lesson.id}`,
+    group: 'Tutorial (Misiones 01–06)',
+    label: `Misión ${lesson.number} — ${lesson.title}`,
+    filename: `mision_${lesson.number}.cmx`,
+    code: lesson.solutionCode,
+  })),
+  {
+    id: 'error-tres-caminos',
+    group: 'Pruebas de Errores',
+    label: 'Error Sintáctico: ";" y 3 caminos incompletos',
+    filename: 'invalido1_tres_caminos.cmx',
+    code: COMIX_INVALID_EXAMPLES[0].code,
+  },
+  {
+    id: 'error-palabras-prohibidas',
+    group: 'Pruebas de Errores',
+    label: 'Error Léxico/Sintáctico: Palabras prohibidas',
+    filename: 'invalido2_palabras_prohibidas.cmx',
+    code: COMIX_INVALID_EXAMPLES[1].code,
+  },
+  {
+    id: 'warning-division-cero',
+    group: 'Pruebas de Errores',
+    label: 'Advertencia Semántica: División entre cero',
+    filename: 'invalido3_visitor_division_cero.cmx',
+    code: `🍌 Caso semántico: División entre cero protegida por el Visitor
+arquitectura PruebaInvalidaDivisionCero :
+  sinapsis indice dividendo <- 100
+  sinapsis indice cero <- 0
+  sinapsis indice divisor_calculado <- 5 - 5
+
+  sinapsis indice resultado1 <- dividendo / 0
+  sinapsis indice resultado2 <- dividendo / cero
+  sinapsis indice resultado3 <- dividendo / divisor_calculado
+
+  proyectar "Resultados seguros:", resultado1, resultado2, resultado3
+;`,
+  },
+  {
+    id: 'warning-variable-no-declarada',
+    group: 'Pruebas de Errores',
+    label: 'Advertencia Semántica: Variable no declarada',
+    filename: 'invalido4_visitor_variable_no_declarada.cmx',
+    code: `🍌 Caso semántico: Lectura de variable no declarada en memoria
+arquitectura PruebaInvalidaVariableNoDeclarada :
+  sinapsis indice variable_valida <- 50
+  sinapsis indice calculo_con_error <- variable_valida + variable_fantasma * 2
+  proyectar "Resultado con fallback 0:", calculo_con_error
+;`,
   },
 ];

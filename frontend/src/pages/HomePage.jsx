@@ -1,6 +1,7 @@
-import React from 'react';
-import { ArrowRight, ArrowDown, Github, Linkedin, Instagram } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowRight, ArrowDown, Play, Github, Linkedin, Instagram } from 'lucide-react';
 import BrandMark from '../components/BrandMark';
+import { ComixVideoModal } from '../components/comix/ComixVideoPlayer';
 import {
   HERO_CODE_SNIPPET,
   CACOMIXTLE_TAXONOMY,
@@ -9,7 +10,9 @@ import {
 } from '../data/comixData';
 import { ComixCodeBlock } from '../utils/comixHighlight';
 
-export default function HomePage({ onGoToComix, headingRef }) {
+export default function HomePage({ onGoToComix, onLoadInPlayground, headingRef }) {
+  const [videoOpen, setVideoOpen] = useState(false);
+
   const scrollToOrigin = () => {
     document.getElementById('origen')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
@@ -56,6 +59,15 @@ export default function HomePage({ onGoToComix, headingRef }) {
 
                 <button
                   type="button"
+                  onClick={() => setVideoOpen(true)}
+                  className="inline-flex min-h-[48px] items-center gap-2.5 border border-ink bg-stone px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink transition-colors hover:bg-ink hover:text-paper"
+                >
+                  <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                  <span>Ver Comix en 60s</span>
+                </button>
+
+                <button
+                  type="button"
                   onClick={scrollToOrigin}
                   className="inline-flex min-h-[48px] items-center gap-2.5 border border-grid bg-transparent px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink transition-colors hover:border-ink hover:bg-stone"
                 >
@@ -71,15 +83,33 @@ export default function HomePage({ onGoToComix, headingRef }) {
                 code={HERO_CODE_SNIPPET}
                 filename="sensor_nocturno.cmx"
                 spec="CMX-0.1"
+                onTryInPlayground={
+                  onLoadInPlayground
+                    ? () =>
+                        onLoadInPlayground({
+                          code: HERO_CODE_SNIPPET,
+                          filename: 'sensor_nocturno.cmx',
+                          sourceLabel: 'Inicio · Hero',
+                        })
+                    : undefined
+                }
               />
               <div className="mt-4 flex items-center justify-between font-mono text-xs text-ink/65">
                 <span>Sintaxis nativa para tensores</span>
                 <button
                   type="button"
-                  onClick={() => onGoToComix('playground')}
+                  onClick={() =>
+                    onLoadInPlayground
+                      ? onLoadInPlayground({
+                          code: HERO_CODE_SNIPPET,
+                          filename: 'sensor_nocturno.cmx',
+                          sourceLabel: 'Inicio · Hero',
+                        })
+                      : onGoToComix('playground')
+                  }
                   className="font-semibold text-ink underline decoration-crimson decoration-2 underline-offset-4 transition-colors hover:text-crimson"
                 >
-                  Abrir Playground →
+                  Probar este ejemplo en Playground →
                 </button>
               </div>
             </div>
@@ -237,6 +267,7 @@ export default function HomePage({ onGoToComix, headingRef }) {
           </div>
         </div>
       </section>
+      <ComixVideoModal isOpen={videoOpen} onClose={() => setVideoOpen(false)} />
     </div>
   );
 }

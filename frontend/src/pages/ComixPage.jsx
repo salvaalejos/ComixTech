@@ -13,7 +13,13 @@ const TABS = [
   { id: 'origen', code: '04', label: 'Origen de Comix' },
 ];
 
-export default function ComixPage({ activeTab, onTabChange, headingRef }) {
+export default function ComixPage({
+  activeTab,
+  onTabChange,
+  incomingExample,
+  onLoadInPlayground,
+  headingRef,
+}) {
   const tabRefs = useRef({});
   const panelRefs = useRef({});
 
@@ -88,6 +94,13 @@ export default function ComixPage({ activeTab, onTabChange, headingRef }) {
     tabRefs.current[nextTab.id]?.focus();
   };
 
+  const handleOpenInPlayground = (payload) => {
+    if (onLoadInPlayground && payload?.code) {
+      onLoadInPlayground(payload);
+    }
+    selectTab('playground');
+  };
+
   return (
     <div className="mx-auto max-w-7xl px-6 py-16 sm:px-10 sm:py-20 lg:px-12">
       {/* Encabezado limpio y respirado de la página Comix */}
@@ -159,7 +172,10 @@ export default function ComixPage({ activeTab, onTabChange, headingRef }) {
           className="comix-tabpanel"
         >
           <div className="pt-10">
-            <ComixPlayground onOpenTutorial={() => selectTab('tutorial')} />
+            <ComixPlayground
+              incomingExample={incomingExample}
+              onOpenTutorial={() => selectTab('tutorial')}
+            />
           </div>
         </div>
 
@@ -174,7 +190,10 @@ export default function ComixPage({ activeTab, onTabChange, headingRef }) {
           className="comix-tabpanel"
         >
           <div className="pt-10">
-            <ComixTutorial onOpenPlayground={() => selectTab('playground')} />
+            <ComixTutorial
+              onOpenPlayground={() => selectTab('playground')}
+              onOpenInPlayground={handleOpenInPlayground}
+            />
           </div>
         </div>
 
@@ -189,7 +208,7 @@ export default function ComixPage({ activeTab, onTabChange, headingRef }) {
           className="comix-tabpanel"
         >
           <div className="pt-10">
-            <ComixDocs />
+            <ComixDocs onOpenInPlayground={handleOpenInPlayground} />
           </div>
         </div>
 
@@ -204,7 +223,11 @@ export default function ComixPage({ activeTab, onTabChange, headingRef }) {
           className="comix-tabpanel"
         >
           <div className="pt-10">
-            <ComixOrigin />
+            <ComixOrigin
+              isActive={activeTab === 'origen'}
+              onOpenTutorial={() => selectTab('tutorial')}
+              onOpenPlayground={() => selectTab('playground')}
+            />
           </div>
         </div>
       </div>

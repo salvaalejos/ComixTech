@@ -1,9 +1,17 @@
 import React from 'react';
 import { NERVOUS_SYSTEM_MAP, SYNTAX_COMPARISON } from '../../data/comixData';
+import { ComixVideoShowcase } from './ComixVideoPlayer';
 
-export default function ComixOrigin() {
+export default function ComixOrigin({ isActive = true, onOpenTutorial, onOpenPlayground }) {
   return (
     <div className="space-y-20">
+      {/* Video interactivo de explicación de Comix en 60 segundos */}
+      <ComixVideoShowcase
+        isActive={isActive}
+        onOpenTutorial={onOpenTutorial}
+        onOpenPlayground={onOpenPlayground}
+      />
+
       {/* Manifiesto amplio y legible */}
       <div className="grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-8">
@@ -99,7 +107,7 @@ export default function ComixOrigin() {
                     {row.traditional}
                   </td>
                   <td className="border-b border-grid px-5 py-4">
-                    <code className="inline-block bg-editor px-2.5 py-1 font-mono text-xs text-amber">
+                    <code className="inline-block border border-grid bg-editor px-2.5 py-1 font-mono text-xs text-amber">
                       {row.comix}
                     </code>
                   </td>

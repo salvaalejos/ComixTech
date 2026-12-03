@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
-import { Menu, ArrowUpRight } from 'lucide-react';
+import { Menu, ArrowUpRight, Moon, Sun } from 'lucide-react';
 import BrandMark from './BrandMark';
+import { toggleColorScheme } from '../utils/theme';
 
 const NAV_LINKS = [
   { path: '/', label: 'Inicio' },
@@ -132,6 +133,22 @@ export default function Navbar({ currentRoute, onNavigate, onTryComix }) {
           </a>
 
           <nav className="site-nav" aria-label="Navegación principal">
+            <button
+              type="button"
+              onClick={() => toggleColorScheme()}
+              className="inline-flex h-10 w-10 items-center justify-center border border-grid bg-paper text-ink transition-colors hover:border-ink hover:bg-stone"
+              title="Cambiar tema claro / oscuro"
+            >
+              <span className="if-light inline-flex items-center justify-center">
+                <Moon className="h-4 w-4" aria-hidden="true" />
+                <span className="visually-hidden">Cambiar a modo oscuro</span>
+              </span>
+              <span className="if-dark inline-flex items-center justify-center">
+                <Sun className="h-4 w-4" aria-hidden="true" />
+                <span className="visually-hidden">Cambiar a modo claro</span>
+              </span>
+            </button>
+
             <button
               type="button"
               className="menu-button inline-flex items-center gap-2 border border-ink bg-paper px-3.5 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-ink transition-colors hover:bg-stone"

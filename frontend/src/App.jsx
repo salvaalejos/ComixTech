@@ -7,6 +7,7 @@ import ComixPage from './pages/ComixPage';
 import ProjectsPage from './pages/ProjectsPage';
 import ContactPage from './pages/ContactPage';
 import { loadModernPolyfills, safeViewTransition } from './utils/modernEnhancements';
+import { subscribeColorScheme, syncColorSchemeMeta } from './utils/theme';
 
 const VALID_ROUTES = {
   '/': 'ComixTech — Software e Inteligencia Artificial · Michoacán, MX',
@@ -25,10 +26,13 @@ export default function App() {
     typeof window !== 'undefined' ? normalizePath(window.location.pathname) : '/'
   );
   const [comixTab, setComixTab] = useState('playground');
+  const [playgroundPayload, setPlaygroundPayload] = useState(null);
   const pageHeadingRef = useRef(null);
 
   useEffect(() => {
     loadModernPolyfills();
+    syncColorSchemeMeta();
+    return subscribeColorScheme(() => {});
   }, []);
 
   // Sincroniza título del documento por página
@@ -92,6 +96,19 @@ export default function App() {
     [navigate]
   );
 
+  const handleLoadInPlayground = useCallback(
+    (payload) => {
+      if (!payload?.code) return;
+      setPlaygroundPayload({
+        ...payload,
+        nonce: Date.now() + Math.random(),
+      });
+      setComixTab('playground');
+      navigate('/comix');
+    },
+    [navigate]
+  );
+
   return (
     <div className="flex min-h-dvh flex-col bg-paper text-ink">
       <Navbar
@@ -102,12 +119,18 @@ export default function App() {
 
       <main className="flex-1">
         {route === '/' && (
-          <HomePage onGoToComix={handleOpenComix} headingRef={pageHeadingRef} />
+          <HomePage
+            onGoToComix={handleOpenComix}
+            onLoadInPlayground={handleLoadInPlayground}
+            headingRef={pageHeadingRef}
+          />
         )}
         {route === '/comix' && (
           <ComixPage
             activeTab={comixTab}
             onTabChange={setComixTab}
+            incomingExample={playgroundPayload}
+            onLoadInPlayground={handleLoadInPlayground}
             headingRef={pageHeadingRef}
           />
         )}

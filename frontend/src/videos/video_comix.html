@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Comix · Video explicativo con Caco</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--page:#ECEAE2;--ctl:#0F1A30;--ctlt:#F6F5F0;--ctlb:rgba(15,26,48,.18)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#0C1322;--ctl:#F1F0EA;--ctlt:#0C1322;--ctlb:rgba(241,240,234,.2)}}
+:root[data-theme="dark"]{--page:#0C1322;--ctl:#F1F0EA;--ctlt:#0C1322;--ctlb:rgba(241,240,234,.2)}
+:root[data-theme="light"]{--page:#ECEAE2;--ctl:#0F1A30;--ctlt:#F6F5F0;--ctlb:rgba(15,26,48,.18)}
+html,body{height:100%;margin:0}
+body{background:var(--page);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:8px;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+#wrap{position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--ctlb);box-shadow:0 10px 32px rgba(0,0,0,.22)}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;background:#FAF8F5;color:#1d1d1f;overflow:hidden}
+#bar{position:absolute;left:0;top:0;height:10px;width:0;background:#d9822b;transition:width .18s linear}
+.hdr{position:absolute;left:60px;right:60px;top:60px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:40px;letter-spacing:-.5px}
+.hdr small{font-weight:600;font-size:28px;color:#6b6b70}
+.hdr i{display:inline-block;width:20px;height:20px;border-radius:50%;background:#d9822b;margin-right:14px}
+.scene{position:absolute;left:60px;right:60px;top:160px;height:1190px;opacity:0;transform:translateY(30px);transition:opacity .45s,transform .45s;pointer-events:none}
+.scene.show{opacity:1;transform:none}
+.k{font-size:30px;font-weight:700;color:#d9822b;letter-spacing:2px;text-transform:uppercase}
+h2{font-size:78px;line-height:1.05;margin:10px 0 40px;letter-spacing:-2px}
+.card{background:#fff;border-radius:44px;box-shadow:0 12px 40px rgba(60,40,10,.08);padding:48px;border:1px solid #f0ebe3}
+[data-at]{opacity:0;transform:translateY(18px);transition:opacity .4s,transform .4s}
+[data-at].on{opacity:1;transform:none}
+code,.code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.code{font-size:44px;line-height:1.7;white-space:pre-wrap}
+.kw{color:#b4552d;font-weight:700}.op{color:#2f78a0;font-weight:700}.nu{color:#4f8a43}.cm{color:#9a948a}
+.bar{height:20px;border-radius:10px;background:#ece8e1;margin:16px 0}
+.tag{display:inline-block;padding:14px 30px;border-radius:999px;background:#f5efe6;font-weight:700;font-size:38px;margin:8px 10px 0 0}
+.tag b{color:#b4552d;font-family:ui-monospace,Menlo,Consolas,monospace}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.t5{display:flex;align-items:center;gap:26px;padding:34px;border-radius:36px;background:#fff;border:2px solid #f0ebe3;box-shadow:0 8px 24px rgba(60,40,10,.05);transition:all .4s}
+.t5.lit{border-color:#d9822b;box-shadow:0 14px 36px rgba(217,130,43,.22);transform:scale(1.03)}
+.t5 .ic{width:104px;height:104px;border-radius:28px;background:#f5efe6;display:flex;align-items:center;justify-content:center;font:700 44px ui-monospace,Menlo,monospace;color:#b4552d;flex:none}
+.t5 b{display:block;font-size:46px}.t5 span{font-size:34px;color:#6b6b70;font-family:ui-monospace,Menlo,monospace}
+.flow{text-align:center}
+.pill{display:inline-block;padding:24px 56px;border-radius:999px;font:700 48px ui-monospace,Menlo,monospace;background:#fff;box-shadow:0 10px 30px rgba(60,40,10,.1);border:2px solid #f0ebe3}
+.arr{font-size:60px;color:#c8c0b2;line-height:1.3}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.br{border-radius:34px;padding:34px 10px;font:700 40px ui-monospace,Menlo,monospace}
+.g{background:#e6f1e3;color:#3d6f33}.a{background:#fbf0d9;color:#8a6414}.r{background:#f8e4e2;color:#9a4a45}
+.stat{flex:1;text-align:center;padding:34px 10px}.stat b{display:block;font-size:84px;letter-spacing:-2px}.stat span{font-size:32px;color:#6b6b70}
+#cap{position:absolute;left:50px;right:50px;top:1695px;height:210px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:38px;line-height:1.3;font-weight:600;padding:0 36px;box-sizing:border-box}
+#caco{position:absolute;left:50px;top:1360px;width:310px;height:340px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.arm{transform-origin:85px 200px;animation:wave 2.4s ease-in-out infinite}
+@keyframes wave{50%{transform:rotate(-22deg)}}
+.eyes{transform-origin:150px 133px;animation:blink 4s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.mouth{transform-origin:150px 184px}
+.talk .mouth{animation:talk .28s infinite alternate}
+@keyframes talk{from{transform:scaleY(.4)}to{transform:scaleY(1.9)}}
+#start{position:absolute;inset:0;background:rgba(250,248,245,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;z-index:5;text-align:center;font-size:56px;font-weight:700;padding:40px}
+#start button{cursor:pointer;font:700 50px system-ui;padding:34px 82px;border-radius:999px;border:0;background:#d9822b;color:#fff;box-shadow:0 14px 36px rgba(217,130,43,.35)}
+#ctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#ctl button{cursor:pointer;font:600 13px ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.06em;padding:9px 16px;border-radius:0;border:1px solid var(--ctlb);background:var(--ctl);color:var(--ctlt)}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+<div id="bar"></div>
+<div class="hdr"><div><i></i>Comix</div><small id="step-label">ComixTech · 1/6</small></div>
+
+<section class="scene" data-scene="0">
+<div class="k">01 · Intro</div><h2>Menos caos,<br>más neuronas</h2>
+<div class="card" data-at="0.06"><div class="k" style="color:#9a948a">Código tradicional · 40+ líneas</div>
+<div class="bar" style="width:92%"></div><div class="bar" style="width:70%"></div><div class="bar" style="width:84%"></div><div class="bar" style="width:55%"></div><div class="bar" style="width:78%"></div><div class="bar" style="width:62%"></div><div class="bar" style="width:88%"></div></div>
+<div style="text-align:center;font-size:56px;margin:26px 0;color:#c8c0b2" data-at="0.45">↓</div>
+<div class="card" data-at="0.58" style="border:3px solid #d9822b"><div class="k">red.cmx · 1 línea</div><div class="code"><span class="cm">capa_1</span> <span class="op">~&gt;</span> capa_2</div></div>
+</section>
+
+<section class="scene" data-scene="1">
+<div class="k">02 · Sintaxis</div><h2>Flujo y<br>conexiones</h2>
+<div class="card"><div class="code"><span data-at="0.06" style="display:block"><span class="kw">sinapsis</span> <span class="op">peso</span> tasa <span class="op">&lt;-</span> <span class="nu">0.05</span></span><span data-at="0.28" style="display:block"><span class="kw">ajustar</span> tasa <span class="op">&lt;-</span> <span class="nu">0.01</span></span></div></div>
+<div style="margin-top:36px"><span class="tag" data-at="0.14"><b>sinapsis</b> crea</span><span class="tag" data-at="0.35"><b>ajustar</b> modifica</span><span class="tag" data-at="0.48"><b>&lt;-</b> pasa datos</span><span class="tag" data-at="0.68">abre <b>:</b></span><span class="tag" data-at="0.80">cierra <b>;</b></span></div>
+</section>
+
+<section class="scene" data-scene="2">
+<div class="k">03 · Tipos de datos</div><h2>5 tipos<br>nativos</h2>
+<div class="grid">
+<div class="t5" data-lit="0.26"><div class="ic">123</div><div><b>indice</b><span>50</span></div></div>
+<div class="t5" data-lit="0.42"><div class="ic">.5</div><div><b>peso</b><span>0.05</span></div></div>
+<div class="t5" data-lit="0.56"><div class="ic">[ ]</div><div><b>tensor</b><span>[0.5, 0.8]</span></div></div>
+<div class="t5" data-lit="0.72"><div class="ic">Aa</div><div><b>corpus</b><span>"Red-v1"</span></div></div>
+<div class="t5" data-lit="0.84" style="grid-column:span 2"><div class="ic">◐</div><div><b>pulso</b><span>activo / inactivo</span></div></div>
+</div>
+</section>
+
+<section class="scene" data-scene="3">
+<div class="k">04 · Lo único de Comix</div><h2>Emojis con<br>propósito</h2>
+<div class="card"><div class="code" style="font-size:40px"><span data-at="0.12" style="display:block"><span class="cm">🍌 Comentario de una línea</span></span><span data-at="0.38" style="display:block"><span class="kw">ajustar</span> error <span class="op">&lt;-</span> 🐒 <span class="nu">1.0</span> - salida 🐵 ^ <span class="nu">2</span></span><span data-at="0.66" style="display:block">capa_1 <span class="op">~&gt;</span> capa_2</span></div></div>
+<div style="margin-top:36px"><span class="tag" data-at="0.18">🍌 comentario</span><span class="tag" data-at="0.44">🐒 🐵 agrupan</span><span class="tag" data-at="0.72"><b>@</b> matrices</span><span class="tag" data-at="0.82"><b>~&gt;</b> conecta capas</span></div>
+</section>
+
+<section class="scene" data-scene="4">
+<div class="k">05 · Control de flujo</div><h2>Entrenar y<br>evaluar</h2>
+<div class="flow">
+<div class="pill" data-at="0.06">entrenar</div><div class="arr" data-at="0.16">↓</div>
+<div class="pill" data-at="0.34">evaluar</div><div class="arr" data-at="0.44">↙ ↓ ↘</div>
+<div class="row3"><div class="br g" data-at="0.62">activar</div><div class="br a" data-at="0.72">recalibrar</div><div class="br r" data-at="0.82">descartar</div></div>
+<div class="arr" data-at="0.88">↓ ↻</div>
+<div class="pill" data-at="0.92">converger</div>
+</div>
+</section>
+
+<section class="scene" data-scene="5">
+<div class="k">06 · Compilador</div><h2>Java + ANTLR4</h2>
+<div class="card" data-at="0.08" style="padding:30px"><div class="k" style="color:#9a948a;margin-bottom:6px">arbol_sintactico.svg</div>
+<svg viewBox="0 0 900 300" width="100%"><g stroke="#d6cfc2" stroke-width="3" fill="none"><path d="M450 50L200 150M450 50L450 150M450 50L700 150M200 150L110 250M200 150L290 250M450 150L450 250M700 150L610 250M700 150L790 250"/></g><g fill="#fff" stroke="#d9822b" stroke-width="3"><rect x="370" y="20" width="160" height="60" rx="30"/><rect x="130" y="120" width="140" height="56" rx="28"/><rect x="380" y="120" width="140" height="56" rx="28"/><rect x="630" y="120" width="140" height="56" rx="28"/></g><g fill="#f5efe6"><circle cx="110" cy="250" r="26"/><circle cx="290" cy="250" r="26"/><circle cx="450" cy="250" r="26"/><circle cx="610" cy="250" r="26"/><circle cx="790" cy="250" r="26"/></g><g font-family="ui-monospace,Menlo,monospace" font-size="26" font-weight="700" fill="#1d1d1f" text-anchor="middle"><text x="450" y="60">programa</text><text x="200" y="158">sinapsis</text><text x="450" y="158">ajustar</text><text x="700" y="158">evaluar</text></g></svg></div>
+<div style="display:flex;gap:28px;margin:30px 0"><div class="card stat" data-at="0.26"><b>209</b><span>tokens</span></div><div class="card stat" data-at="0.40"><b style="color:#3d6f33">0</b><span>errores</span></div></div>
+<div class="card" data-at="0.62" style="text-align:center;border:3px solid #d9822b"><div style="font:700 44px ui-monospace,Menlo,monospace">github.com/msdiaz2109/Comix</div><div style="font-size:38px;color:#6b6b70;margin-top:14px;font-weight:600">Equipo ComixTech 🦝</div></div>
+</section>
+
+<svg id="caco" viewBox="0 0 300 340"><g>
+<path d="M200 285C305 275 300 160 250 118" fill="none" stroke="#c9a27a" stroke-width="46" stroke-linecap="round"/>
+<path d="M200 285C305 275 300 160 250 118" fill="none" stroke="#3a2f28" stroke-width="46" stroke-dasharray="22 40" stroke-dashoffset="-10"/>
+<ellipse cx="150" cy="255" rx="72" ry="80" fill="#c9a27a"/><ellipse cx="150" cy="268" rx="42" ry="56" fill="#f3e6d3"/>
+<ellipse cx="112" cy="330" rx="30" ry="12" fill="#3a2f28"/><ellipse cx="188" cy="330" rx="30" ry="12" fill="#3a2f28"/>
+<g class="arm"><ellipse cx="85" cy="245" rx="17" ry="44" fill="#c9a27a" transform="rotate(14 85 245)"/><circle cx="76" cy="288" r="15" fill="#3a2f28"/></g>
+<ellipse cx="215" cy="250" rx="17" ry="44" fill="#c9a27a" transform="rotate(-14 215 250)"/>
+<circle cx="72" cy="80" r="28" fill="#c9a27a"/><circle cx="228" cy="80" r="28" fill="#c9a27a"/><circle cx="72" cy="84" r="14" fill="#f3e6d3"/><circle cx="228" cy="84" r="14" fill="#f3e6d3"/>
+<ellipse cx="150" cy="140" rx="90" ry="76" fill="#c9a27a"/>
+<ellipse cx="108" cy="135" rx="32" ry="26" fill="#4a3b31"/><ellipse cx="192" cy="135" rx="32" ry="26" fill="#4a3b31"/><rect x="120" y="122" width="60" height="22" fill="#4a3b31"/>
+<g class="eyes"><circle cx="110" cy="133" r="14" fill="#fff"/><circle cx="190" cy="133" r="14" fill="#fff"/><circle cx="113" cy="135" r="7" fill="#1d1d1f"/><circle cx="187" cy="135" r="7" fill="#1d1d1f"/></g>
+<ellipse cx="150" cy="176" rx="38" ry="28" fill="#f3e6d3"/><ellipse cx="150" cy="162" rx="11" ry="8" fill="#2b2320"/>
+<ellipse class="mouth" cx="150" cy="186" rx="13" ry="6" fill="#7a3b34"/>
+</g></svg>
+
+<div id="cap"></div>
+<div id="start"><div style="font-size:90px">🦝</div><div>Conoce Comix con Caco</div><button id="go">▶ Reproducir con voz</button><div style="font-size:32px;color:#6b6b70;font-weight:500">Activa el sonido de tu dispositivo</div></div>
+</div></div>
+<div id="ctl"><button id="pp">Pausa</button><button id="rs">Reiniciar</button><button id="vz">Voz: sí</button></div>
+
+<script>
+// Cada escena avanza frase por frase sincronizada con la narración real (utterance.onend)
+// para evitar que las explicaciones o animaciones se corten antes de terminar.
+var SC = [
+  {
+    s: 0,
+    phrases: [
+      { c: '¡Hola! Soy Caco.' },
+      { c: 'Si programas Inteligencia Artificial, sabes que escribir redes neuronales a veces se vuelve un caos.' },
+      { c: 'Por eso creamos Comix: un lenguaje diseñado desde cero para hablar el idioma de las neuronas.' }
+    ]
+  },
+  {
+    s: 12,
+    phrases: [
+      {
+        c: 'En Comix no declaras simples variables: creas conexiones con “sinapsis”, las modificas con “ajustar” y pasas datos con la flecha “<-”.',
+        v: 'En Comix no declaras simples variables: creas conexiones con sinapsis, las modificas con ajustar y pasas datos con la flecha izquierda.'
+      },
+      { c: 'Además, tus bloques abren con dos puntos y cierran con punto y coma.' }
+    ]
+  },
+  {
+    s: 23,
+    phrases: [
+      { c: 'Olvídate de importar mil librerías para lo básico.' },
+      { c: 'Aquí tienes cinco tipos nativos: “indice” para épocas, “peso” para decimales y “tensor” para tus vectores.' },
+      { c: 'Además, “corpus” para texto y “pulso” para estados activo o inactivo.' }
+    ]
+  },
+  {
+    s: 38,
+    phrases: [
+      { c: '¿Y qué hace único a Comix?' },
+      { c: 'Comentamos el código con un plátano y agrupamos operaciones con emojis de monitos en vez de paréntesis.' },
+      {
+        c: 'Multiplicamos matrices con “@” y conectamos capas con “~>”.',
+        v: 'Multiplicamos matrices con arroba y conectamos capas con el operador de tubería.'
+      }
+    ]
+  },
+  {
+    s: 50,
+    phrases: [
+      { c: 'Para iterar usamos ciclos “entrenar” y “converger”.' },
+      { c: 'Y como una red nunca decide en blanco o negro, nuestra estructura “evaluar” te pide siempre tres caminos claros:' },
+      { c: '“activar”, “recalibrar” o “descartar”.' }
+    ]
+  },
+  {
+    s: 61,
+    phrases: [
+      {
+        c: 'Todo validado con nuestro propio compilador en Java y ANTLR4, que genera el árbol sintáctico automático sin errores.',
+        v: 'Todo validado con nuestro propio compilador en Java y ANTLR 4, que genera el árbol sintáctico automático sin errores.'
+      },
+      {
+        c: 'Conoce el proyecto de ComixTech en GitHub. ¡Nos vemos en la próxima época!',
+        v: 'Conoce el proyecto de Cómix Tec en GitHub. ¡Nos vemos en la próxima época!'
+      }
+    ]
+  }
+];
+
+var $ = function(s){ return document.querySelector(s); };
+var $$ = function(s){ return [].slice.call(document.querySelectorAll(s)); };
+
+var scenes = $$('.scene');
+var cap = $('#cap'), caco = $('#caco'), stage = $('#stage'), wrap = $('#wrap'), stepLabel = $('#step-label');
+
+var sceneIdx = 0;
+var phraseIdx = 0;
+var sceneProgress = 0;      // 0..1 dentro de la escena activa
+var phraseStartMs = 0;
+var phraseEstMs = 3000;
+var playing = false;
+var finished = false;
+var voiceOn = true;
+var voice = null;
+var raf = 0;
+var stepTimer = 0;
+var watchdogTimer = 0;
+var runToken = 0;
+var lastPostedChapter = -1;
+
+function fit(){
+  var s = Math.min((innerWidth - 16) / 1080, (innerHeight - 68) / 1920);
+  s = Math.max(.1, s);
+  wrap.style.width = 1080 * s + 'px';
+  wrap.style.height = 1920 * s + 'px';
+  stage.style.transform = 'scale(' + s + ')';
+}
+addEventListener('resize', fit);
+fit();
+
+function pickVoice(){
+  var list = (speechSynthesis.getVoices && speechSynthesis.getVoices()) || [];
+  voice =
+    list.filter(function(x){ return /es[-_]MX/i.test(x.lang); })[0] ||
+    list.filter(function(x){ return /^es/i.test(x.lang); })[0] ||
+    null;
+}
+if ('speechSynthesis' in window) {
+  pickVoice();
+  speechSynthesis.onvoiceschanged = pickVoice;
+}
+
+function estimatePhraseMs(text, isVoice){
+  var words = text.trim().split(/\s+/).filter(Boolean).length;
+  var punct = (text.match(/[,;:.!?¿¡]/g) || []).length;
+  // Ritmo cómodo en español (~2.5 palabras/s + pausas de puntuación)
+  var sec = (words / (isVoice ? 2.65 : 2.35)) + punct * 0.22;
+  return Math.max(isVoice ? 1800 : 2500, Math.round(sec * 1000));
+}
+
+function clearTimers(){
+  clearTimeout(stepTimer);
+  clearTimeout(watchdogTimer);
+  cancelAnimationFrame(raf);
+}
+
+function notifyChapter(ch){
+  if (ch === lastPostedChapter) return;
+  lastPostedChapter = ch;
+  try {
+    parent.postMessage({ type: 'comix-chapter', chapter: ch }, '*');
+  } catch (e) {}
+}
+
+function renderSceneVisuals(){
+  scenes.forEach(function(el, i){
+    var active = i === sceneIdx;
+    el.classList.toggle('show', active);
+
+    var ats = el.querySelectorAll('[data-at]');
+    for (var j = 0; j < ats.length; j++) {
+      var threshold = parseFloat(ats[j].dataset.at);
+      var visible = active && sceneProgress >= threshold;
+      ats[j].classList.toggle('on', visible);
+    }
+
+    var lits = el.querySelectorAll('[data-lit]');
+    if (lits.length) {
+      var lastLit = -1;
+      for (var k = 0; k < lits.length; k++) {
+        if (active && sceneProgress >= parseFloat(lits[k].dataset.lit)) {
+          lastLit = k;
+        }
+      }
+      for (var m = 0; m < lits.length; m++) {
+        var litAt = parseFloat(lits[m].dataset.lit);
+        lits[m].classList.toggle('lit', active && m === lastLit);
+        lits[m].style.opacity = active && sceneProgress >= litAt - 0.12 ? 1 : .35;
+      }
+    }
+  });
+
+  var totalProgress = (sceneIdx + sceneProgress) / SC.length;
+  $('#bar').style.width = Math.min(100, Math.max(0, totalProgress * 100)) + '%';
+  stepLabel.textContent = 'ComixTech · ' + (sceneIdx + 1) + '/' + SC.length;
+
+  var sc = SC[sceneIdx];
+  var ph = sc && sc.phrases[phraseIdx];
+  cap.textContent = ph ? ph.c : '';
+
+  notifyChapter(sceneIdx);
+}
+
+function computePhraseSpan(sc, pIdx){
+  var weights = sc.phrases.map(function(p){ return Math.max(12, p.c.length); });
+  var total = weights.reduce(function(a, b){ return a + b; }, 0);
+  var startAcc = 0;
+  for (var i = 0; i < pIdx; i++) startAcc += weights[i];
+  return {
+    start: startAcc / total,
+    end: (startAcc + weights[pIdx]) / total
+  };
+}
+
+function tickAnimation(token){
+  if (!playing || token !== runToken) return;
+  var sc = SC[sceneIdx];
+  var span = computePhraseSpan(sc, phraseIdx);
+  var elapsed = performance.now() - phraseStartMs;
+  var localRatio = Math.min(0.98, Math.max(0, elapsed / phraseEstMs));
+  sceneProgress = span.start + (span.end - span.start) * localRatio;
+  renderSceneVisuals();
+  raf = requestAnimationFrame(function(){ tickAnimation(token); });
+}
+
+function advancePhrase(token){
+  if (!playing || token !== runToken) return;
+  clearTimers();
+
+  var sc = SC[sceneIdx];
+  var span = computePhraseSpan(sc, phraseIdx);
+  // Garantiza que los elementos de esta frase se muestren completos antes de pasar
+  sceneProgress = span.end;
+  renderSceneVisuals();
+
+  if (phraseIdx + 1 < sc.phrases.length) {
+    phraseIdx += 1;
+    stepTimer = setTimeout(function(){
+      if (!playing || token !== runToken) return;
+      playCurrentPhrase(token);
+    }, 260);
+    return;
+  }
+
+  // Última frase de la escena: asegurar progreso 1.0 y dar una breve pausa antes de cambiar de escena
+  sceneProgress = 1;
+  renderSceneVisuals();
+
+  if (sceneIdx + 1 < SC.length) {
+    stepTimer = setTimeout(function(){
+      if (!playing || token !== runToken) return;
+      sceneIdx += 1;
+      phraseIdx = 0;
+      sceneProgress = 0;
+      renderSceneVisuals();
+      playCurrentPhrase(token);
+    }, 520);
+  } else {
+    // Fin completo de las 6 escenas
+    stepTimer = setTimeout(function(){
+      if (token !== runToken) return;
+      finished = true;
+      stopInternal(false);
+      $('#pp').textContent = 'Repetir';
+    }, 650);
+  }
+}
+
+function playCurrentPhrase(token){
+  if (!playing || token !== runToken) return;
+  clearTimers();
+
+  var sc = SC[sceneIdx];
+  var ph = sc.phrases[phraseIdx];
+  var spokenText = ph.v || ph.c;
+  var span = computePhraseSpan(sc, phraseIdx);
+
+  sceneProgress = Math.max(sceneProgress, span.start);
+  phraseStartMs = performance.now();
+  phraseEstMs = estimatePhraseMs(spokenText, voiceOn && ('speechSynthesis' in window));
+  renderSceneVisuals();
+
+  raf = requestAnimationFrame(function(){ tickAnimation(token); });
+
+  if (voiceOn && ('speechSynthesis' in window)) {
+    caco.classList.add('talk');
+    try {
+      speechSynthesis.cancel();
+    } catch (e) {}
+
+    var u = new SpeechSynthesisUtterance(spokenText);
+    u.lang = 'es-MX';
+    if (voice) u.voice = voice;
+    u.rate = 1.04;
+    u.pitch = 1.1;
+
+    var settled = false;
+    var finishUtterance = function(){
+      if (settled || token !== runToken || !playing) return;
+      settled = true;
+      clearTimeout(watchdogTimer);
+      advancePhrase(token);
+    };
+
+    u.onend = finishUtterance;
+    u.onerror = function(ev){
+      if (ev && (ev.error === 'canceled' || ev.error === 'interrupted')) return;
+      finishUtterance();
+    };
+
+    // Respaldo generoso solo por si el motor TTS del navegador no dispara onend
+    watchdogTimer = setTimeout(finishUtterance, phraseEstMs + 4500);
+
+    try {
+      speechSynthesis.speak(u);
+    } catch (e) {
+      stepTimer = setTimeout(finishUtterance, phraseEstMs);
+    }
+  } else {
+    caco.classList.add('talk');
+    stepTimer = setTimeout(function(){
+      advancePhrase(token);
+    }, phraseEstMs);
+  }
+}
+
+function stopInternal(cancelSpeech){
+  runToken += 1;
+  playing = false;
+  caco.classList.remove('talk');
+  clearTimers();
+  if (cancelSpeech !== false && 'speechSynthesis' in window) {
+    try { speechSynthesis.cancel(); } catch (e) {}
+  }
+}
+
+function startPlayback(){
+  if (finished) {
+    sceneIdx = 0;
+    phraseIdx = 0;
+    sceneProgress = 0;
+    finished = false;
+  }
+  stopInternal(true);
+  playing = true;
+  $('#pp').textContent = 'Pausa';
+  var token = runToken;
+  playCurrentPhrase(token);
+}
+
+function seekToChapter(chapterIndex, autoplay){
+  var target = Math.max(0, Math.min(SC.length - 1, chapterIndex));
+  $('#start').style.display = 'none';
+  fit();
+  stopInternal(true);
+  sceneIdx = target;
+  phraseIdx = 0;
+  sceneProgress = 0.08;
+  finished = false;
+  renderSceneVisuals();
+  if (autoplay !== false) {
+    startPlayback();
+  } else {
+    $('#pp').textContent = 'Seguir';
+  }
+}
+
+function resolveChapterFromTime(sec){
+  for (var i = SC.length - 1; i >= 0; i--) {
+    if (sec >= SC[i].s) return i;
+  }
+  return 0;
+}
+
+$('#go').onclick = function(){
+  $('#start').style.display = 'none';
+  sceneIdx = 0;
+  phraseIdx = 0;
+  sceneProgress = 0;
+  finished = false;
+  startPlayback();
+};
+
+$('#pp').onclick = function(){
+  $('#start').style.display = 'none';
+  if (playing) {
+    stopInternal(true);
+    $('#pp').textContent = 'Seguir';
+  } else {
+    startPlayback();
+  }
+};
+
+$('#rs').onclick = function(){
+  $('#start').style.display = 'none';
+  sceneIdx = 0;
+  phraseIdx = 0;
+  sceneProgress = 0;
+  finished = false;
+  startPlayback();
+};
+
+$('#vz').onclick = function(){
+  voiceOn = !voiceOn;
+  this.textContent = 'Voz: ' + (voiceOn ? 'sí' : 'no');
+  if (playing) {
+    startPlayback();
+  } else if (!voiceOn && 'speechSynthesis' in window) {
+    try { speechSynthesis.cancel(); } catch (e) {}
+  }
+};
+
+window.addEventListener('message', function(ev){
+  var d = ev && ev.data;
+  if (!d || typeof d !== 'object') return;
+  if (d.type === 'comix-theme' && (d.theme === 'dark' || d.theme === 'light')) {
+    document.documentElement.dataset.theme = d.theme;
+    document.documentElement.style.colorScheme = d.theme;
+  } else if (d.type === 'comix-pause') {
+    if (playing) {
+      stopInternal(true);
+      $('#pp').textContent = 'Seguir';
+    } else if ('speechSynthesis' in window) {
+      try { speechSynthesis.cancel(); } catch (e) {}
+    }
+  } else if (d.type === 'comix-seek') {
+    var ch = typeof d.chapter === 'number'
+      ? d.chapter
+      : (typeof d.time === 'number' ? resolveChapterFromTime(d.time) : 0);
+    seekToChapter(ch, d.autoplay !== false);
+  }
+});
+
+window.addEventListener('pagehide', function(){ stopInternal(true); });
+renderSceneVisuals();
+</script>
+</body>
+</html>

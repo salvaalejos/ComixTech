@@ -4,6 +4,7 @@ import {
   COMIX_OPERATORS,
   COMIX_PRECEDENCE_LEVELS,
   COMIX_CONTROL_SNIPPETS,
+  COMIX_DOCS_RUNNABLE_SNIPPETS,
   COMIX_INVALID_EXAMPLES,
 } from '../../data/comixData';
 import { ComixCodeBlock } from '../../utils/comixHighlight';
@@ -15,7 +16,7 @@ const DOC_TOPICS = [
   { id: 'errores', code: '04', label: 'Errores comunes' },
 ];
 
-export default function ComixDocs() {
+export default function ComixDocs({ onOpenInPlayground }) {
   const [topic, setTopic] = useState('tipos');
 
   return (
@@ -93,7 +94,7 @@ export default function ComixDocs() {
                   <p className="text-sm leading-relaxed text-ink/75 lg:col-span-5">
                     {t.description}
                   </p>
-                  <div className="overflow-x-auto bg-editor px-3.5 py-2.5 font-mono text-xs text-slate-200 lg:col-span-4">
+                  <div className="overflow-x-auto border border-grid bg-editor px-3.5 py-2.5 font-mono text-xs text-slate-200 lg:col-span-4">
                     <code>{t.example}</code>
                   </div>
                 </div>
@@ -127,7 +128,7 @@ export default function ComixDocs() {
             <div className="divide-y divide-grid border-y border-grid">
               {COMIX_OPERATORS.map((op) => (
                 <div key={op.symbol} className="grid gap-6 py-7 sm:grid-cols-12 sm:items-start">
-                  <div className="flex h-12 w-16 items-center justify-center bg-editor font-mono text-lg font-bold text-amber sm:col-span-2">
+                  <div className="flex h-12 w-16 items-center justify-center border border-grid bg-editor font-mono text-lg font-bold text-amber sm:col-span-2">
                     {op.symbol}
                   </div>
                   <div className="sm:col-span-10">
@@ -135,7 +136,7 @@ export default function ComixDocs() {
                     <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink/75">
                       {op.description}
                     </p>
-                    <div className="mt-4 inline-block max-w-full overflow-x-auto bg-editor px-3.5 py-2 font-mono text-xs text-slate-200">
+                    <div className="mt-4 inline-block max-w-full overflow-x-auto border border-grid bg-editor px-3.5 py-2 font-mono text-xs text-slate-200">
                       <code>{op.example}</code>
                     </div>
                   </div>
@@ -164,7 +165,7 @@ export default function ComixDocs() {
                           {row.level}
                         </td>
                         <td className="px-4 py-2.5">
-                          <code className="bg-editor px-2 py-0.5 font-mono text-amber">
+                          <code className="border border-grid bg-editor px-2 py-0.5 font-mono text-amber">
                             {row.ops}
                           </code>
                         </td>
@@ -232,6 +233,16 @@ export default function ComixDocs() {
                 code={COMIX_CONTROL_SNIPPETS.evaluar}
                 filename="decision_evaluar.cmx"
                 spec="decisionEvaluar"
+                onTryInPlayground={
+                  onOpenInPlayground
+                    ? () =>
+                        onOpenInPlayground({
+                          code: COMIX_DOCS_RUNNABLE_SNIPPETS.evaluar,
+                          filename: 'decision_evaluar.cmx',
+                          sourceLabel: 'Docs · decisionEvaluar',
+                        })
+                    : undefined
+                }
               />
             </div>
 
@@ -251,6 +262,16 @@ export default function ComixDocs() {
                 code={COMIX_CONTROL_SNIPPETS.entrenar}
                 filename="ciclo_entrenar.cmx"
                 spec="cicloEntrenar"
+                onTryInPlayground={
+                  onOpenInPlayground
+                    ? () =>
+                        onOpenInPlayground({
+                          code: COMIX_DOCS_RUNNABLE_SNIPPETS.entrenar,
+                          filename: 'ciclo_entrenar.cmx',
+                          sourceLabel: 'Docs · cicloEntrenar',
+                        })
+                    : undefined
+                }
               />
             </div>
 
@@ -271,6 +292,16 @@ export default function ComixDocs() {
                 code={COMIX_CONTROL_SNIPPETS.comentarios}
                 filename="comentarios_y_grupos.cmx"
                 spec="LEXER"
+                onTryInPlayground={
+                  onOpenInPlayground
+                    ? () =>
+                        onOpenInPlayground({
+                          code: COMIX_DOCS_RUNNABLE_SNIPPETS.comentarios,
+                          filename: 'comentarios_y_grupos.cmx',
+                          sourceLabel: 'Docs · Comentarios y Grupos',
+                        })
+                    : undefined
+                }
               />
             </div>
           </div>
@@ -289,14 +320,25 @@ export default function ComixDocs() {
             </div>
 
             <div className="space-y-10">
-              {COMIX_INVALID_EXAMPLES.map((ex) => (
+              {COMIX_INVALID_EXAMPLES.map((ex, idx) => (
                 <div key={ex.title} className="space-y-4">
                   <h3 className="font-display text-lg font-bold text-ink">{ex.title}</h3>
                   <ComixCodeBlock
                     code={ex.code}
-                    filename="caso_rechazado.cmx"
+                    filename={`caso_rechazado_${idx + 1}.cmx`}
                     spec="INVÁLIDO"
                     copyable={false}
+                    tryLabel="Probar error en editor"
+                    onTryInPlayground={
+                      onOpenInPlayground
+                        ? () =>
+                            onOpenInPlayground({
+                              code: ex.code,
+                              filename: `caso_rechazado_${idx + 1}.cmx`,
+                              sourceLabel: `Docs · ${ex.title}`,
+                            })
+                        : undefined
+                    }
                   />
                   <p className="border-l-2 border-crimson pl-4 text-xs leading-[1.75] text-ink/80">
                     {ex.reason}

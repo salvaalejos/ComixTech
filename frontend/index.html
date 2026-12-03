@@ -3,13 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var savedScheme = localStorage.getItem('color-scheme');
+        if (savedScheme === 'light' || savedScheme === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+        }
+      } catch (e) {}
+    </script>
     <link rel="icon" type="image/png" href="/logo.png" />
     <title>ComixTech — Software e Inteligencia Artificial · Michoacán, MX</title>
     <meta
       name="description"
       content="ComixTech desarrolla software e inteligencia artificial desde Michoacán, México. Creadores de Comix (.cmx), lenguaje de programación nativo para Machine Learning."
     />
-    <link rel="preload" as="image" href="/logo%20horizontal%20comix.png" />
+    <link
+      rel="preload"
+      as="image"
+      href="/logo%20horizontal%20comix.png"
+      media="(prefers-color-scheme: light)"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/logo%20blanco%20horizontal%20comix.png"
+      media="(prefers-color-scheme: dark)"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

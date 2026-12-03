@@ -36,7 +36,8 @@ const FORBIDDEN_HINTS = {
 const VALID_TYPES = new Set(['indice', 'peso', 'tensor', 'corpus', 'pulso']);
 
 export function stripComixCommentsAndStrings(source) {
-  const chars = Array.from(source);
+  const normalized = String(source ?? '').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+  const chars = Array.from(normalized);
   const cleaned = [];
   const errors = [];
 
