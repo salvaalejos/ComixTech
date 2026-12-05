@@ -20,7 +20,8 @@
 
 <p>
   <strong>Software ágil, compiladores propios e inteligencia artificial aplicada.</strong><br />
-  <sub>Michoacán, México · Tinta sobre Papel Técnico · Swiss Grid</sub>
+  <sub>Michoacán, México</sub>
+  <strong>Mariana Sofia Meneses Díaz · Salvador Alejos Soria</strong>
 </p>
 
 <p>
