@@ -20,7 +20,7 @@
 
 <p>
   <strong>Software ágil, compiladores propios e inteligencia artificial aplicada.</strong><br />
-  <sub>Michoacán, México</sub>
+  <sub>Michoacán, México</sub><br/>
   <strong>Mariana Sofia Meneses Díaz · Salvador Alejos Soria</strong>
 </p>
 
