@@ -6,7 +6,7 @@
 
 <br /><br />
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=3200&pause=1100&color=0F1A30&center=true&vCenter=true&width=720&lines=Software+e+Inteligencia+Artificial+desde+Michoac%C3%A1n%2C+M%C3%A9xico;Inspirados+en+el+cacomixtle+(Bassariscus+astutus);Creadores+de+Comix+(.cmx)+%E2%80%94+DSL+para+Machine+Learning;Visi%C3%B3n+artificial%2C+compiladores+e+ingenier%C3%ADa+ligera" alt="ComixTech Typing Animation" />
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=3200&pause=1100&color=FFF&center=true&vCenter=true&width=720&lines=Software+e+Inteligencia+Artificial+desde+Michoac%C3%A1n%2C+M%C3%A9xico;Inspirados+en+el+cacomixtle+(Bassariscus+astutus);Creadores+de+Comix+(.cmx)+%E2%80%94+DSL+para+Machine+Learning;Visi%C3%B3n+artificial%2C+compiladores+e+ingenier%C3%ADa+ligera" alt="ComixTech Typing Animation" />
 
 <br />
 
